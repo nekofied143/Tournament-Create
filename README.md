@@ -53,15 +53,19 @@
 - **One-Tap Sample Tournaments:** Instant MLBB 5v5 Double Elimination and Pickleball 8-team sample brackets.
 
 ### 3. Live Scoring, Standings & Exports
-- **Live Scoring & One-Tap MLBB Lobby Copy** (`LiveScoringSheet` & `MatchLobbyFormatter`): Score games/sets in real time, advance brackets automatically, and copy Blue/Red side + 1st Pick + Custom Lobby credentials in one tap.
+- **Real-Time Live Scoring, Persistent Server State & Basketball Highlights** (`LiveScoringSheet` & `LiveMatchTelemetry`): Keeps the screen awake while scoring, adds subtle haptic feedback, syncs every point and serve change live in real time across the bracket and Spectator QR Portal without waiting for **Save & Close**, preserves the active serving highlight across set transitions (`G1` → `G2`) and reopens, displays basketball-style rolling numbers with stadium flash/pop highlights (`+1 POINT` / `LEADING`), and switches into a full-width **Court Stand** landscape scoreboard (`Court View` toggle).
+- **Court / Lobby Queue & On Deck Previews** (`BracketEngine.buildStationQueues` & `MatchesTab`): Displays a live **Now & On Deck** strip per court or lobby alongside **`ON DECK`** previews on active match cards so upcoming teams stay ready.
+- **Schedule Notification Reminders** (`ScheduleReminderManager` & `ScheduleReminderCalculator`): Set tournament start dates (`Today`, `Tomorrow`, or Calendar picker), receive status-bar push notifications (`15m`–`2h` before start) plus in-app **Starting Soon** countdown alerts, and tap any notification to open the event workspace directly.
 - **Pool Play → Playoffs & Check-In Enforcement**: Advance Top `N` Round Robin standings into a newly seeded Single or Double Elimination bracket, import rosters in bulk from CSV/spreadsheets, and optionally restrict bracket generation to checked-in teams.
+- **Shareable Live Standings & Bracket QR Code** (`SpectatorLiveServer`, `SpectatorQrDialog`, `SpectatorPageRenderer`): Generates a crisp QR code in the Workspace top bar or Leaderboard tab backed by an in-app HTTP live portal (`1.5s` polling) featuring a **Live Arena Scoreboard** spotlight with basketball-style score-flash highlights, serving indicators, **Live Standings**, **Now & On Deck** queues, **Offline Snapshot QR** mode, and shareable PNG QR poster export.
 - **PDF Report & Visual Bracket Tree Export** (`TournamentPdfExporter`): Generates portrait standings/schedule reports plus landscape visual bracket diagrams with orthogonal connector lines via `PdfDocument`.
 - **JSON Backup & Restore** (`TournamentBackupCodec`): Exports and restores complete tournaments, 5v5 rosters, matches, and scores cleanly in portable `.json` files.
 
 ### 4. Adaptive Phone, Tablet & Landscape UI
-- **Tournament Hub** (`TournamentHubScreen`): Two-pane layout at `>= 700.dp` width with adaptive hero banner and 2-column saved events grid.
-- **Workspace Navigation** (`TournamentWorkspaceScreen`): Switches automatically from a bottom `NavigationBar` to a side `NavigationRail` at `>= 600.dp` width with `WindowInsets.safeDrawing` protection.
-- **Responsive Grids & Modals**: Two-column grids and side-by-side panes across Teams, Bracket, Matches, Standings, Create Event, Live Scoring, and Round Series dialogs.
+- **Immersive System Navigation & Cutout Handling** (`MainActivity` & `themes.xml`): Auto-hides the system navigation bar with transient swipe-to-peek across OEM devices (with a toggle in **Global Settings**), disables forced nav contrast scrims, and extends safely around display cutouts (`shortEdges`/`ALWAYS`).
+- **Tournament Hub** (`TournamentHubScreen`): Two-pane layout at `>= 700.dp` width with adaptive hero banner, responsive event cards (`< 390.dp`), and 2-column saved events grid.
+- **Workspace Navigation** (`TournamentWorkspaceScreen`): Switches automatically from a bottom `NavigationBar` to a side `NavigationRail` at `>= 600.dp` width, collapses secondary TopAppBar actions into an overflow menu on compact phones (`< 440.dp`), and guards every modal with `WindowInsets.safeDrawing`.
+- **Responsive Grids & Modals**: Two-column grids, wrapping `FlowRow` bracket action bars, proportional bracket columns, and landscape-safe sizing across Teams, Bracket, Matches, Standings, Create Event, Live Scoring, and Round Series dialogs.
 
 ### 5. In-App Update Manager (GitHub Releases)
 - Checks [`releases/latest`](https://api.github.com/repos/nekofied143/Tournament-Create/releases/latest) automatically on startup and on-demand from the Hub.
